@@ -520,15 +520,6 @@ svg {
   padding: 24px;
   text-align: center;
 }
-.profile-card > img {
-  width: 160px;
-  height: 160px;
-  object-fit: cover;
-  border-radius: 50%;
-  margin: 0 auto 24px;
-  border: 4px solid white;
-  box-shadow: 0 0 0 1px var(--border);
-}
 .profile-card h3 {
   font-size: 17px;
 }
@@ -1814,10 +1805,6 @@ svg {
   .profile-card {
     padding: 20px;
   }
-  .profile-card > img {
-    width: 140px;
-    height: 140px;
-  }
   .strength-grid {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -1991,18 +1978,10 @@ svg {
     gap: 32px;
   }
   .profile-card {
-    display: grid;
-    grid-template-columns: 80px 1fr;
+    display: block;
     text-align: left;
-    gap: 16px;
-    align-items: center;
     padding: 20px;
     width: 100%;
-  }
-  .profile-card > img {
-    width: 80px;
-    height: 80px;
-    margin: 0;
   }
   .profile-card h3 {
     font-size: 16px;
@@ -2014,8 +1993,7 @@ svg {
     font-size: 10px;
   }
   .profile-card .button {
-    grid-column: 1 / -1;
-    margin-top: 0;
+    margin-top: 24px;
   }
   .about-lead {
     font-size: 19px;

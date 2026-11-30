@@ -1,4 +1,3 @@
-import { responsiveImage } from "@/utils/images";
 import { CV_URL } from "@/data/utils";
 import { strengths } from "@/data/analyst-portfolio.data";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -14,15 +13,6 @@ export default function About() {
         />
         <div className="about-grid">
           <div className="profile-card">
-            <img
-              {...responsiveImage(
-                "/my_photo.jpeg",
-                "(min-width: 768px) 280px, 70vw",
-              )}
-              loading="lazy"
-              decoding="async"
-              alt="Sathsara Ranasooriya"
-            />
             <div>
               <h3>Sathsara Ranasooriya</h3>
               <p>Data Analytics &amp; Business Analysis</p>
