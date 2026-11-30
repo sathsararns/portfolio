@@ -5,10 +5,10 @@ import { CV_URL } from "@/data/utils";
 import { Icon } from "@/components/ui/icon";
 const links = [
   { id: "home", label: "Home" },
-  { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
+  { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "education", label: "Education" },
+  { id: "education", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
 export default function Header() {
@@ -69,7 +69,8 @@ export default function Header() {
             <span />
           </span>
           <span className="brand-name">
-            Sathsara Ranasooriya<small>ANALYST PORTFOLIO</small>
+            Sathsara Ranasooriya
+            <small>DATA ANALYTICS &amp; BUSINESS ANALYSIS</small>
           </span>
         </Link>
         <button
@@ -109,7 +110,7 @@ export default function Header() {
             className="button button-primary nav-resume"
           >
             <Icon name="download" />
-            Download Resume
+            Download CV
           </a>
         </nav>
       </div>

@@ -6,23 +6,19 @@ export default function Achievements() {
     <section className="section achievements-section" id="achievements">
       <div className="container">
         <SectionHeading
-          eyebrow="05 / ACHIEVEMENTS"
-          title="Recognized for problem-solving."
-          description="Highlights from hackathons and coding competitions."
+          title="Achievements"
+          description="Results from coding competitions."
         />
-        <div className="achievement-grid">
+        <div className="award-list">
           {achievements.map((item) => (
-            <article className="achievement-card" key={item.id}>
-              <div className="achievement-top">
-                <span className="icon-tile">
-                  <Icon name="award" />
-                </span>
-                <span className="date-label">{item.year}</span>
+            <article className="award-row" key={item.id}>
+              <p className="award-year">{item.year}</p>
+              <div className="award-description">
+                <p className="award-position">{item.award}</p>
+                <h3>{item.event}</h3>
+                <p>{item.organizer}</p>
+                {item.description && <p>{item.description}</p>}
               </div>
-              <p className="award-label">{item.award}</p>
-              <h3>{item.event}</h3>
-              <p>{item.organizer}</p>
-              {item.description && <p>{item.description}</p>}
               {item.achievementUrl && (
                 <a
                   className="text-link"

@@ -78,3 +78,15 @@ The Royal Blue and White analyst design uses centralized tokens in
 - `public/icons/tools/`: selected Devicon tool logos and license.
 
 Only existing qualifications, experience, skills, and saved project results are presented.
+
+## Analyst portfolio content
+
+Opsyntra is the featured analytics case study. WedaHub and Voya AI are presented as
+supporting application projects, with the team context and contribution stated.
+Business Analyst responsibilities, part-time status and the two Coursera training
+entries come from the supplied CV. No Power BI, Tableau or Excel expertise is
+claimed. The existing PDF remains unchanged until a revised CV is supplied.
+
+Core analysis and business analysis skills are visible first. The complete existing
+engineering toolkit remains available in an expandable section. Original detailed
+project evidence, screenshots and diagrams remain available on project pages.

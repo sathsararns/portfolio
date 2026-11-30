@@ -1,63 +1,77 @@
-import { skillGroups } from "@/data/analyst-portfolio.data";
+import Link from "next/link";
+import {
+  coreAnalysisTools,
+  predictiveTools,
+  supportingTools,
+  businessAnalysisSkills,
+} from "@/data/analyst-portfolio.data";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Icon } from "@/components/ui/icon";
-import { assetPath } from "@/utils/asset-path";
 export default function Skills() {
+  const groups = [
+    {
+      title: "Data analysis & reporting",
+      description:
+        "Data preparation, CSV analysis, evaluation and dashboard reporting.",
+      items: coreAnalysisTools,
+      evidence: "Applied in Opsyntra",
+      href: "/projects/opsyntra/",
+    },
+    {
+      title: "Business analysis",
+      description: "Responsibilities from my Business Analyst internship.",
+      items: businessAnalysisSkills,
+      evidence: "See internship experience",
+      href: "/#education",
+    },
+    {
+      title: "Predictive & data workflows",
+      description:
+        "Model comparison, experiment tracking and event-processing workflows.",
+      items: predictiveTools,
+      evidence: "Applied in Opsyntra",
+      href: "/projects/opsyntra/",
+    },
+  ];
   return (
-    <section className="section" id="skills">
+    <section className="section skills-section" id="skills">
       <div className="container">
         <SectionHeading
-          eyebrow="03 / SKILLS & TOOLS"
-          title="The toolkit behind the thinking."
-          description="Tools used across my analysis, data engineering, and application projects."
+          title="Skills & methods"
+          description="The analytical tools and business analysis practices behind my work."
         />
-        <div className="featured-tools" aria-label="Selected project tools">
-          {[
-            ["Python", "python"],
-            ["Pandas", "pandas"],
-            ["PostgreSQL", "postgresql"],
-            ["React", "react"],
-            ["Apache Kafka", "apachekafka"],
-          ].map(([label, icon]) => (
-            <span key={icon}>
-              <img
-                src={assetPath("/icons/tools/" + icon + ".svg")}
-                alt=""
-                width={24}
-                height={24}
-                loading="lazy"
-                decoding="async"
-              />
-              {label}
-            </span>
-          ))}
-        </div>
-        <div className="skills-grid">
-          {skillGroups.map((group, index) => (
-            <article className="skill-card" key={group.title}>
-              <div className="skill-card-top">
-                <span className="icon-tile">
-                  <Icon name={group.icon} />
-                </span>
-                <span className="card-index">0{index + 1}</span>
-              </div>
+        <div className="analyst-skill-grid">
+          {groups.map((group) => (
+            <article className="analyst-skill" key={group.title}>
               <h3>{group.title}</h3>
               <p>{group.description}</p>
-              <ul className="tags">
-                {group.tools.map((tool) => (
-                  <li key={tool}>{tool}</li>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
+              <Link className="skill-evidence text-link" href={group.href}>
+                {group.evidence}
+                <Icon name="arrow" />
+              </Link>
             </article>
           ))}
         </div>
-        <div className="skills-note">
-          <Icon name="workflow" />
+        <details className="engineering-tools">
+          <summary>
+            Additional engineering tools
+            <Icon name="chevron" />
+          </summary>
           <p>
-            <strong>Business context comes first.</strong> The tool is selected
-            to fit the problem, the data, and the decision it needs to support.
+            Used across the supporting application projects and data
+            infrastructure.
           </p>
-        </div>
+          <ul className="tags">
+            {supportingTools.map((tool) => (
+              <li key={tool}>{tool}</li>
+            ))}
+          </ul>
+        </details>
       </div>
     </section>
   );

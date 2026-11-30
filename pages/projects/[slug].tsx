@@ -17,19 +17,31 @@ export const getStaticProps: GetStaticProps<{ project: Project }> = async ({
   const project = projects.find((item) => item.slug === params?.slug);
   return project ? { props: { project } } : { notFound: true };
 };
-const sections = [
-  { id: "problem", label: "Business Problem" },
-  { id: "dataset", label: "Dataset & Inputs" },
-  { id: "tools", label: "Tools" },
-  { id: "methodology", label: "Methodology" },
-  { id: "dashboard", label: "Dashboard & Screens" },
-  { id: "findings", label: "Key Findings" },
-  { id: "recommendations", label: "Business Recommendations" },
-];
 export default function ProjectPage({ project }: { project: Project }) {
   const study = caseStudies[project.slug];
   const details = project.details;
   const metadata = projectMetadata(project);
+  const analytical = project.slug === "opsyntra";
+  const sections = [
+    {
+      id: "problem",
+      label: analytical ? "Business question" : "Project scope",
+    },
+    { id: "dataset", label: analytical ? "Dataset" : "Data & inputs" },
+    { id: "tools", label: "Tools" },
+    {
+      id: "methodology",
+      label: analytical ? "Analytical approach" : "Application workflow",
+    },
+    { id: "dashboard", label: analytical ? "Dashboard" : "Screenshots" },
+    {
+      id: "findings",
+      label: analytical
+        ? "Results & interpretation"
+        : "Behaviour & limitations",
+    },
+    { id: "recommendations", label: "Next steps" },
+  ];
   const next =
     projects[
       (projects.findIndex((item) => item.slug === project.slug) + 1) %
@@ -54,12 +66,14 @@ export default function ProjectPage({ project }: { project: Project }) {
             <Icon name="left" />
             Back to portfolio
           </Link>
-          <p className="eyebrow">PROJECT CASE STUDY / {study.category}</p>
+          <p className="eyebrow">
+            {study.category} / {study.context}
+          </p>
           <h1>
             {project.title}
             <span>{study.headline}</span>
           </h1>
-          <p className="case-intro">{details.introduction}</p>
+          <p className="case-intro">{study.summary}</p>
           <div className="button-row">
             {project.githubUrl && (
               <a
@@ -94,31 +108,28 @@ export default function ProjectPage({ project }: { project: Project }) {
       <div className="container case-layout">
         <aside className="case-sidebar">
           <nav aria-label="Case study sections">
-            <p className="sidebar-label">IN THIS CASE STUDY</p>
-            {sections.map((section, index) => (
+            <p className="sidebar-label">CONTENTS</p>
+            {sections.map((section) => (
               <a href={"#" + section.id} key={section.id}>
-                <span>0{index + 1}</span>
                 {section.label}
               </a>
             ))}
           </nav>
-          <div className="case-sidebar-note">
-            <Icon name="document" />
-            <p>
-              Project scope, saved results, and implementation limits are
-              documented throughout this case study.
-            </p>
-          </div>
         </aside>
         <div className="case-content">
           <section className="case-section" id="problem">
-            <p className="eyebrow">01 / THE CONTEXT</p>
-            <h2>Business Problem</h2>
+            <h2>{analytical ? "Business question" : "Project scope"}</h2>
             <p className="case-lead">{study.problem}</p>
+            <div className="case-contribution">
+              <h3>My contribution</h3>
+              <p>{study.contribution}</p>
+            </div>
             <div className="case-callout">
               <Icon name="check" />
               <div>
-                <h3>Implemented outcome</h3>
+                <h3>
+                  {analytical ? "Evaluation summary" : "Implemented scope"}
+                </h3>
                 <p>{study.outcome}</p>
               </div>
             </div>
@@ -128,6 +139,7 @@ export default function ProjectPage({ project }: { project: Project }) {
                 <Icon name="chevron" />
               </summary>
               <div className="prose">
+                <p>{details.introduction}</p>
                 <p>{project.description}</p>
                 {details.overview.map((text) => (
                   <p key={text}>{text}</p>
@@ -136,8 +148,7 @@ export default function ProjectPage({ project }: { project: Project }) {
             </details>
           </section>
           <section className="case-section" id="dataset">
-            <p className="eyebrow">02 / THE EVIDENCE</p>
-            <h2>Dataset &amp; Inputs</h2>
+            <h2>{analytical ? "Dataset" : "Data & inputs"}</h2>
             <p>{study.dataset}</p>
             <dl className="dataset-facts">
               {study.datasetFacts.map((fact) => (
@@ -149,17 +160,30 @@ export default function ProjectPage({ project }: { project: Project }) {
             </dl>
           </section>
           <section className="case-section" id="tools">
-            <p className="eyebrow">03 / THE TOOLKIT</p>
             <h2>Tools &amp; Technologies</h2>
             <ul className="tags case-tools">
-              {details.technologies?.map((tool) => (
+              {study.tools.map((tool) => (
                 <li key={tool}>{tool}</li>
               ))}
             </ul>
+            <details className="disclosure">
+              <summary>
+                Full technology stack
+                <Icon name="chevron" />
+              </summary>
+              <div className="disclosure-body">
+                <ul className="tags case-tools">
+                  {details.technologies?.map((tool) => (
+                    <li key={tool}>{tool}</li>
+                  ))}
+                </ul>
+              </div>
+            </details>
           </section>
           <section className="case-section" id="methodology">
-            <p className="eyebrow">04 / THE APPROACH</p>
-            <h2>Methodology</h2>
+            <h2>
+              {analytical ? "Analytical approach" : "Application workflow"}
+            </h2>
             <p>{study.approach}</p>
             <ol className="method-list">
               {details.workflow.map((step, index) => (
@@ -251,8 +275,7 @@ export default function ProjectPage({ project }: { project: Project }) {
             )}
           </section>
           <section className="case-section" id="dashboard">
-            <p className="eyebrow">05 / THE WORKSPACE</p>
-            <h2>Dashboard &amp; Screens</h2>
+            <h2>{analytical ? "Dashboard & screenshots" : "Screenshots"}</h2>
             <p>
               Explore the implemented application. Select any screenshot for a
               closer look.
@@ -265,8 +288,11 @@ export default function ProjectPage({ project }: { project: Project }) {
             />
           </section>
           <section className="case-section" id="findings">
-            <p className="eyebrow">06 / WHAT THE EVIDENCE SHOWS</p>
-            <h2>Key Findings</h2>
+            <h2>
+              {analytical
+                ? "Results & interpretation"
+                : "Behaviour & limitations"}
+            </h2>
             <div className="finding-list">
               {study.findings.map((finding, index) => (
                 <article key={finding.title}>
@@ -299,8 +325,7 @@ export default function ProjectPage({ project }: { project: Project }) {
             )}
           </section>
           <section className="case-section" id="recommendations">
-            <p className="eyebrow">07 / FROM INSIGHT TO ACTION</p>
-            <h2>Business Recommendations</h2>
+            <h2>Next steps</h2>
             <p className="recommendation-context">
               Suggested next steps based on the documented scope and limitations
               of this project.
@@ -333,7 +358,7 @@ export default function ProjectPage({ project }: { project: Project }) {
         <div className="case-next">
           <div>
             <p className="eyebrow">CONTINUE EXPLORING</p>
-            <h2>Another problem. Another perspective.</h2>
+            <h2>Other projects</h2>
           </div>
           <Link
             className="button button-primary"
@@ -344,9 +369,9 @@ export default function ProjectPage({ project }: { project: Project }) {
           </Link>
         </div>
         <div className="case-contact">
-          <p>Want to discuss the approach or explore an opportunity?</p>
+          <p>For project questions or analyst opportunities, get in touch.</p>
           <Link href="/#contact" className="text-link">
-            Let&apos;s connect
+            Contact Me
             <Icon name="arrow" />
           </Link>
         </div>

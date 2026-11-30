@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 export function SectionHeading({
-  eyebrow,
+  eyebrow = "",
   title,
   description,
   children,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description?: string;
   children?: ReactNode;
@@ -13,7 +13,7 @@ export function SectionHeading({
   return (
     <div className="section-heading">
       <div>
-        <p className="eyebrow">{eyebrow}</p>
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h2>{title}</h2>
         {description && <p className="section-description">{description}</p>}
       </div>

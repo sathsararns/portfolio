@@ -1,53 +1,57 @@
 import { SectionHeading } from "@/components/ui/section-heading";
-import { Icon } from "@/components/ui/icon";
+import {
+  internshipResponsibilities,
+  certifications,
+} from "@/data/analyst-portfolio.data";
 export default function Career() {
   return (
-    <section className="section education-section" id="education">
+    <section className="section background-section" id="education">
       <span className="anchor-alias" id="journey" />
       <div className="container">
-        <SectionHeading
-          eyebrow="04 / EDUCATION & EXPERIENCE"
-          title="A foundation in numbers and business."
-          description="Academic learning and practical experience that shape my approach."
-        />
-        <div className="career-grid">
-          <article className="career-card">
-            <div className="career-label">
-              <Icon name="graduation" />
-              <span>EDUCATION</span>
+        <SectionHeading title="Experience & education" />
+        <div className="background-timeline">
+          <article className="background-entry">
+            <div className="background-date">
+              Jan 2026 &mdash; Jul 2026<span>Part-time internship</span>
             </div>
-            <div className="timeline-entry">
-              <span className="timeline-dot" />
-              <p className="date-label">Aug 2023 &mdash; Sep 2026</p>
-              <h3>Bachelor of Science (BSc) in Physical Science</h3>
-              <p className="institution">University of Ruhuna</p>
-              <p>
-                Main modules: Pure Mathematics, Applied Mathematics, and
-                Computer Science.
+            <div className="background-entry-body">
+              <h3>Business Analyst Intern</h3>
+              <p className="background-organization">
+                H M R D Cooperate (Pvt) Ltd
               </p>
-              <ul className="tags">
-                <li>Mathematics</li>
-                <li>Computer Science</li>
+              <ul>
+                {internshipResponsibilities.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
               </ul>
             </div>
           </article>
-          <article className="career-card">
-            <div className="career-label">
-              <Icon name="briefcase" />
-              <span>PROFESSIONAL EXPERIENCE</span>
+          <article className="background-entry">
+            <div className="background-date">
+              Aug 2023 &mdash; Sep 2026<span>Undergraduate studies</span>
             </div>
-            <div className="timeline-entry">
-              <span className="timeline-dot" />
-              <p className="date-label">Jan 2026 &mdash; Jul 2026</p>
-              <h3>Business Analyst Intern</h3>
-              <p className="institution">H M R D Cooperate (Pvt) Ltd</p>
-              <p>
-                A practical business perspective that complements my technical
-                and analytical project work.
-              </p>
+            <div className="background-entry-body">
+              <h3>Bachelor of Science (BSc) in Physical Science</h3>
+              <p className="background-organization">University of Ruhuna</p>
+              <p>Pure Mathematics, Applied Mathematics and Computer Science.</p>
             </div>
           </article>
         </div>
+        <div className="certifications-heading">
+          <h3>Certifications</h3>
+          <p>Additional training in AI and machine learning.</p>
+        </div>
+        <ul className="certification-list">
+          {certifications.map((item) => (
+            <li key={item.title}>
+              <h4>{item.title}</h4>
+              <p>
+                {item.provider}
+                <span>{item.year}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

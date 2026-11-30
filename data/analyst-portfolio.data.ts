@@ -73,39 +73,49 @@ export const skillGroups: {
   },
 ];
 
-export const strengths: {
-  title: string;
-  description: string;
-  icon: IconName;
-}[] = [
+// Business analysis responsibilities and training are taken from the supplied CV.
+export const businessAnalysisSkills = [
+  "Requirements gathering",
+  "Requirements analysis",
+  "Functional documentation",
+  "Stakeholder collaboration",
+];
+export const internshipResponsibilities = [
+  "Gathered and analysed stakeholder and user requirements for software planning and development.",
+  "Translated business requirements into functional documentation for the development team.",
+  "Worked with stakeholders and developers to clarify requirements and align software solutions with business objectives.",
+];
+export const certifications = [
+  { title: "IBM AI Engineering", provider: "Coursera", year: "2026" },
   {
-    title: "Analytical thinking",
-    description:
-      "Training-only preprocessing, model comparison, and held-out evaluation in Opsyntra.",
-    icon: "chart",
-  },
-  {
-    title: "Business understanding",
-    description:
-      "Business Analyst internship experience and projects built around customer and service workflows.",
-    icon: "briefcase",
-  },
-  {
-    title: "Structured problem-solving",
-    description:
-      "Turning booking and travel requirements into explicit, validated application flows.",
-    icon: "workflow",
-  },
-  {
-    title: "Clear presentation",
-    description:
-      "Dashboards, traceable outputs, and documented project assumptions that make results easier to review.",
-    icon: "document",
+    title: "Machine Learning and Deep Learning for Software Engineers",
+    provider: "Coursera",
+    year: "2026",
   },
 ];
+export const coreAnalysisTools = [
+  "Python",
+  "SQL",
+  "Pandas",
+  "NumPy",
+  "PostgreSQL",
+];
+export const predictiveTools = [
+  "Scikit-learn",
+  "XGBoost",
+  "PySpark",
+  "MLflow",
+  "Apache Kafka",
+  "Apache Airflow",
+];
+export const supportingTools = skillGroups
+  .flatMap((group) => group.tools)
+  .filter((tool) => ![...coreAnalysisTools, ...predictiveTools].includes(tool));
 
 export type CaseStudy = {
   category: string;
+  context: string;
+  contribution: string;
   headline: string;
   summary: string;
   imageIndex: number;
@@ -122,10 +132,13 @@ export type CaseStudy = {
 
 export const caseStudies: Record<string, CaseStudy> = {
   opsyntra: {
-    category: "Predictive analytics & reporting",
-    headline: "Understanding customer churn. Making risk visible.",
+    category: "Customer analytics",
+    context: "Local analytics demonstration",
+    contribution:
+      "Developed the prediction workspace, scikit-learn and PySpark pipelines, and the Kafka-to-PostgreSQL analytics flow.",
+    headline: "Customer churn analysis and monitoring",
     summary:
-      "Explore customer churn risk through a reproducible ML pipeline, batch analysis, and a traceable monitoring dashboard.",
+      "A customer churn project using 7,043 Telco records, model evaluation and an interactive reporting workspace.",
     imageIndex: 0,
     tools: ["Python", "SQL", "scikit-learn", "PostgreSQL", "Kafka", "Next.js"],
     approach:
@@ -171,10 +184,13 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
   },
   wedahub: {
-    category: "Business workflows & service operations",
-    headline: "From a service request to a structured booking.",
+    category: "Service booking application",
+    context: "Team project",
+    contribution:
+      "Contributed to the service-booking platform, integrated the LangGraph assistant, and connected frontend, backend and booking updates.",
+    headline: "Provider discovery and service-booking workflows",
     summary:
-      "A service-booking platform connecting customer requirements, provider discovery, and administrative visibility.",
+      "A team-built platform for finding providers, submitting booking requests and following service status. The assistant collects requirements before confirmation.",
     imageIndex: 11,
     tools: ["React", "MongoDB", "Express", "FastAPI", "LangGraph"],
     approach:
@@ -231,10 +247,13 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
   },
   voya: {
-    category: "Decision support & information retrieval",
-    headline: "Turning travel requirements into structured plans.",
+    category: "AI-assisted planning application",
+    context: "Local application demonstration",
+    contribution:
+      "Developed the React and FastAPI application, document-retrieval workflow, conversation persistence and structured-response validation.",
+    headline: "Document-backed travel planning for Sri Lanka",
     summary:
-      "A document-backed Sri Lanka travel assistant with structured itineraries, budget allocations, and explicit planning assumptions.",
+      "A Sri Lanka travel-planning application that combines trip requirements, retrieved reference material and provisional budget allocations.",
     imageIndex: 0,
     tools: ["Python", "React", "FastAPI", "PostgreSQL", "Document RAG"],
     approach:

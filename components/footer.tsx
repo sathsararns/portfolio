@@ -9,7 +9,7 @@ export default function Footer() {
           <Link href="/" className="footer-name">
             Sathsara Ranasooriya<span>.</span>
           </Link>
-          <p>Thoughtful analysis. Clearer decisions.</p>
+          <p>Data Analytics &amp; Business Analysis.</p>
         </div>
         <div className="footer-right">
           <div className="social-links">

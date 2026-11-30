@@ -1,28 +1,21 @@
 import { EMAIL, GITHUB, LINKEDIN } from "@/data/constants.data";
 import { responsiveImage } from "@/utils/images";
 import { Icon } from "@/components/ui/icon";
-
 export function Hero() {
   return (
     <section className="hero" id="home" aria-labelledby="hero-heading">
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="hero-label">
-            <span />
-            DATA. CONTEXT. CLARITY.
-          </p>
-          <p className="hero-introduction">Hello, I&apos;m</p>
+          <p className="hero-label">Matara, Sri Lanka</p>
           <h1 id="hero-heading">
             Sathsara <span>Ranasooriya</span>
           </h1>
-          <p className="hero-title">Data Analytics &amp; Business Analysis</p>
-          <p className="hero-role">
-            Supported by a background in AI/ML engineering.
-          </p>
+          <p className="hero-lead">Data Analytics &amp; Business Analysis</p>
           <p className="hero-description">
-            I turn data into clear insights and connect business needs with
-            practical solutions. My work combines analytical thinking, business
-            understanding, and hands-on technical experience.
+            I work with Python, SQL and business requirements to build
+            analytical applications. My background combines Physical Science, a
+            Business Analyst internship and project work in customer analytics,
+            with supporting experience in machine learning and AI.
           </p>
           <div className="button-row">
             <a className="button button-primary" href="#projects">
@@ -35,7 +28,6 @@ export function Hero() {
             </a>
           </div>
           <div className="hero-socials">
-            <span>Find me on</span>
             <a href={LINKEDIN} target="_blank" rel="noreferrer">
               <Icon name="linkedin" />
               LinkedIn
@@ -44,8 +36,9 @@ export function Hero() {
               <Icon name="github" />
               GitHub
             </a>
-            <a href={"mailto:" + EMAIL} aria-label="Email Sathsara">
+            <a href={"mailto:" + EMAIL}>
               <Icon name="mail" />
+              Email
             </a>
           </div>
         </div>
@@ -55,7 +48,7 @@ export function Hero() {
               <img
                 {...responsiveImage(
                   "/my_photo.jpeg",
-                  "(min-width: 1100px) 440px, (min-width: 901px) 380px, (min-width: 641px) 400px, 85vw",
+                  "(min-width: 1100px) 400px, (min-width: 901px) 360px, (min-width: 641px) 380px, 85vw",
                 )}
                 alt="Sathsara Ranasooriya wearing a suit outdoors"
                 loading="eager"
@@ -63,39 +56,8 @@ export function Hero() {
                 decoding="async"
               />
             </div>
-            <span className="portrait-chart" aria-hidden="true">
-              <Icon name="chart" />
-            </span>
-            <figcaption className="portrait-note">
-              <span className="icon-tile">
-                <Icon name="workflow" />
-              </span>
-              <span>
-                A BUSINESS-MINDED APPROACH
-                <strong>Analysis into insight.</strong>
-              </span>
-            </figcaption>
           </figure>
         </div>
-      </div>
-      <div className="container hero-foundation">
-        <p>
-          From business context
-          <br />
-          <strong>to analytical execution.</strong>
-        </p>
-        <span>
-          <Icon name="search" />
-          Explore the problem
-        </span>
-        <span>
-          <Icon name="database" />
-          Understand the data
-        </span>
-        <span>
-          <Icon name="chart" />
-          Communicate the insight
-        </span>
       </div>
     </section>
   );

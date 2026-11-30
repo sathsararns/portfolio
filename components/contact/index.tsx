@@ -8,18 +8,15 @@ export default function Contact() {
       <span className="anchor-alias" id="contactme" />
       <div className="container contact-grid">
         <div>
-          <p className="eyebrow">06 / LET&apos;S CONNECT</p>
-          <h2>
-            Good conversations.
-            <br />
-            Better possibilities.
-          </h2>
+          <p className="eyebrow">CONTACT</p>
+          <h2>Get in touch</h2>
           <p className="contact-intro">
-            Have an analytical role, a business challenge, or a project in mind?
-            I&apos;d welcome the conversation.
+            I am interested in Data Analyst and Business Analyst opportunities.
+            For roles or project discussions, you can reach me by email or
+            LinkedIn.
           </p>
           <a className="button button-primary" href={"mailto:" + EMAIL}>
-            Let&apos;s Connect
+            Email Me
             <Icon name="arrow" />
           </a>
           <div className="contact-socials">
@@ -36,7 +33,7 @@ export default function Contact() {
           </div>
         </div>
         <div className="contact-details">
-          <p className="contact-details-label">REACH OUT DIRECTLY</p>
+          <p className="contact-details-label">Matara, Sri Lanka</p>
           <a className="contact-detail-link" href={"mailto:" + EMAIL}>
             <Icon name="mail" />
             <span>
@@ -65,7 +62,7 @@ export default function Contact() {
           </a>
           <details className="contact-message">
             <summary>
-              Prefer to leave a message?
+              Send a message
               <Icon name="chevron" />
             </summary>
             <ContactComponent />

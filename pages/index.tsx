@@ -44,8 +44,8 @@ export default function Home() {
         structuredData={homeStructuredData(projects)}
       />
       <Hero />
-      <About />
       <Portfolio />
+      <About />
       <Skills />
       <Career />
       <Achievements />
