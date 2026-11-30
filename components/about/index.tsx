@@ -25,7 +25,8 @@ export default function About() {
             />
             <div>
               <h3>Sathsara Ranasooriya</h3>
-              <p>AI/ML Engineer</p>
+              <p>Data Analytics &amp; Business Analysis</p>
+              <span>AI/ML engineering background</span>
               <span>Business Analyst internship experience</span>
             </div>
             <a href={CV_URL} download className="button button-secondary">
@@ -38,15 +39,15 @@ export default function About() {
               I connect the technical details with the bigger business picture.
             </p>
             <p>
-              I&apos;m an AI/ML Engineer building machine learning pipelines,
-              RAG applications, and agentic workflows. I combine Python, data
-              engineering, and full-stack development to create intelligent
-              search, AI assistants, and predictive analytics.
-            </p>
-            <p>
               My academic background in Physical Science and my Business Analyst
               internship inform how I approach problems: understand the context,
               work carefully with the data, and make the outcome clear.
+            </p>
+            <p>
+              My supporting AI/ML engineering work includes machine learning
+              pipelines, RAG applications, and agentic workflows. I combine
+              Python, data engineering, and full-stack development to create
+              intelligent search, AI assistants, and predictive analytics.
             </p>
             <div className="strength-grid">
               {strengths.map((item) => (

@@ -15,15 +15,14 @@ export function Hero() {
           <h1 id="hero-heading">
             Sathsara <span>Ranasooriya</span>
           </h1>
-          <p className="hero-title">AI/ML Engineer</p>
+          <p className="hero-title">Data Analytics &amp; Business Analysis</p>
           <p className="hero-role">
-            Data Analytics <span>/</span> Business Analysis <span>/</span> AI
-            &amp; ML
+            Supported by a background in AI/ML engineering.
           </p>
           <p className="hero-description">
-            I bring analytical thinking, a business perspective, and hands-on
-            engineering to complex problems &mdash; turning information into
-            something useful.
+            I turn data into clear insights and connect business needs with
+            practical solutions. My work combines analytical thinking, business
+            understanding, and hands-on technical experience.
           </p>
           <div className="button-row">
             <a className="button button-primary" href="#projects">
