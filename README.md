@@ -55,8 +55,8 @@ and rebuilt automatically in GitHub Actions. Keep the original photos and screen
 in `public/`; new or replaced images are processed on the next development/build run.
 
 The page selects image sizes with `srcset`, reserves image dimensions and lazy-loads
-offscreen images. The hero uses an actual Opsyntra dashboard capture; numerical
-results are labeled with their saved-model context. Gallery viewers request the
+offscreen images. The hero uses the original profile photograph with responsive WebP delivery;
+project numerical results retain their saved-model context. Gallery viewers request the
 selected screenshot on demand and support arrow keys, Escape and an optional slideshow.
 
 ## CV download
