@@ -1,18 +1,10 @@
 import localFont from "next/font/local";
 
-export const courierPrime = localFont({
-  src: [
-    {
-      path: "../public/fonts/courier-prime/CourierPrime-Regular.ttf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/courier-prime/CourierPrime-Bold.ttf",
-      weight: "700",
-      style: "normal",
-    },
-  ],
+export const inter = localFont({
+  src: "../public/fonts/inter/Inter-Latin-Variable.woff2",
+  weight: "100 900",
+  style: "normal",
   display: "swap",
-  fallback: ["Courier New", "monospace"],
+  variable: "--font-inter",
+  fallback: ["Arial", "sans-serif"],
 });

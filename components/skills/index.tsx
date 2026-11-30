@@ -1,113 +1,64 @@
-import { useRef } from "react";
-import { useScroll } from "framer-motion";
-import Chip from "./components/chip.component";
-import { Slide } from "./components/parallex-slider.component";
-
-const skills = [
-  "Python",
-  "TypeScript",
-  "JavaScript",
-  "SQL",
-  "React",
-  "Next.js",
-  "React Router",
-  "Tailwind CSS",
-  "Framer Motion",
-  "Zustand",
-  "Node.js",
-  "Express",
-  "FastAPI",
-  "Pydantic",
-  "REST APIs",
-  "Socket.IO",
-  "Scikit-learn",
-  "XGBoost",
-  "PySpark",
-  "Pandas",
-  "NumPy",
-  "LangChain",
-  "LangGraph",
-  "RAG & Agentic Workflows",
-  "FastEmbed",
-  "Vector Search",
-  "PostgreSQL",
-  "MongoDB Atlas",
-  "SQLAlchemy",
-  "Redis",
-  "Apache Kafka",
-  "Apache Airflow",
-  "MLflow",
-  "Docker",
-];
-
-const skillLogoRows = [
-  [
-    ["React", "react"],
-    ["TypeScript", "typescript"],
-    ["JavaScript", "javascript"],
-    ["Next.js", "nextjs"],
-    ["Tailwind CSS", "tailwindcss"],
-    ["Node.js", "nodejs"],
-    ["FastAPI", "fastapi"],
-  ],
-  [
-    ["Python", "python"],
-    ["Scikit-learn", "scikitlearn"],
-    ["Pandas", "pandas"],
-    ["NumPy", "numpy"],
-    ["PySpark", "apachespark"],
-  ],
-  [
-    ["PostgreSQL", "postgresql"],
-    ["MongoDB Atlas", "mongodb"],
-    ["Redis", "redis"],
-    ["Apache Kafka", "apachekafka"],
-    ["Apache Airflow", "apacheairflow"],
-    ["Docker", "docker"],
-  ],
-].map((row) =>
-  row
-    .filter(([skill]) => skills.includes(skill))
-    .map(([, icon]) =>
-      `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${icon}/${icon}-original.svg`
-    )
-);
-
+import { skillGroups } from "@/data/analyst-portfolio.data";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { Icon } from "@/components/ui/icon";
+import { assetPath } from "@/utils/asset-path";
 export default function Skills() {
-  const container = useRef<any>();
-
-  const { scrollYProgress } = useScroll({
-    target: container,
-    offset: ["start end", "end start"],
-  });
-
   return (
-    <>
-      <div className="mt-10">
-        <div className="px-4">
-          <h2 className="text-neutral-400 text-xl md:text-3xl max-w-3xl text-left mb-10">
-            What I work with
-          </h2>
-          <div className="flex flex-wrap gap-3 max-w-3xl  text-left mb-10">
-            {skills.map((skill) => (
-              <Chip key={skill} text={skill} />
-            ))}
-          </div>
-        </div>
-        <div className="overflow-hidden mt-[200px]" id="journey">
-          <div ref={container} className="flex flex-col gap-3 ">
-            {skillLogoRows.map((logos, index) => (
-              <Slide
-                key={index}
-                direction={index === 1 ? "right" : "left"}
-                left="-100%"
-                progress={scrollYProgress}
-                words={logos}
+    <section className="section" id="skills">
+      <div className="container">
+        <SectionHeading
+          eyebrow="03 / SKILLS & TOOLS"
+          title="The toolkit behind the thinking."
+          description="Tools used across my analysis, data engineering, and application projects."
+        />
+        <div className="featured-tools" aria-label="Selected project tools">
+          {[
+            ["Python", "python"],
+            ["Pandas", "pandas"],
+            ["PostgreSQL", "postgresql"],
+            ["React", "react"],
+            ["Apache Kafka", "apachekafka"],
+          ].map(([label, icon]) => (
+            <span key={icon}>
+              <img
+                src={assetPath("/icons/tools/" + icon + ".svg")}
+                alt=""
+                width={24}
+                height={24}
+                loading="lazy"
+                decoding="async"
               />
-            ))}
-          </div>
+              {label}
+            </span>
+          ))}
+        </div>
+        <div className="skills-grid">
+          {skillGroups.map((group, index) => (
+            <article className="skill-card" key={group.title}>
+              <div className="skill-card-top">
+                <span className="icon-tile">
+                  <Icon name={group.icon} />
+                </span>
+                <span className="card-index">0{index + 1}</span>
+              </div>
+              <h3>{group.title}</h3>
+              <p>{group.description}</p>
+              <ul className="tags">
+                {group.tools.map((tool) => (
+                  <li key={tool}>{tool}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <div className="skills-note">
+          <Icon name="workflow" />
+          <p>
+            <strong>Business context comes first.</strong> The tool is selected
+            to fit the problem, the data, and the decision it needs to support.
+          </p>
         </div>
       </div>
-    </>
+    </section>
   );
 }

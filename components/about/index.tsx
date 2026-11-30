@@ -1,85 +1,69 @@
 import { responsiveImage } from "@/utils/images";
 import { CV_URL } from "@/data/utils";
-import { AboutLinks } from "./components/profile-links.component";
-
+import { strengths } from "@/data/analyst-portfolio.data";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { Icon } from "@/components/ui/icon";
 export default function About() {
   return (
-    <>
-      <div
-        className="grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-2"
-        id="aboutme"
-      >
-        <div className="order-last md:order-last lg:order-first xl:order-first 2xl:order-first">
-          <AboutLinks />
-        </div>
-        <div className="px-4 justify-self-center max-w-[500px] order-first md:order-first lg:order-last xl:order-last 2xl:order-last relative flex items-end justify-end">
-          <img
-            {...responsiveImage("/my_photo.jpeg", "(min-width: 1024px) 500px, 90vw")}
-            loading="lazy"
-            decoding="async"
-            alt="sathsara ranasooriya"
-            className="rounded-full w-full border-2 p-2 hover:p-0 duration-300 self-start"
-          />
-
-          <a
-            className="absolute flex justify-center items-center bottom-[-25px] lg:bottom-[100px] max-w-[20vmin] w-full"
-            href={CV_URL}
-            download
-            aria-label="Download CV"
-          >
-            <div className="w-full ">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                xmlLang="en"
-                xmlnsXlink="http://www.w3.org/1999/xlink"
-                viewBox="0 0 500 500"
-                className="border outline  outline-offset-[-12px] md:outline-offset-[-25px] outline-white outline-1 max-w-[20vmin] rounded-full "
-              >
-                <defs>
-                  <path
-                    id="textcircle"
-                    d="M250,400
-                       a150,150 0 0,1 0,-300 a150,150 0 0,1 0,300Z"
-                    transform="rotate(12,250,250) "
-                  />
-                </defs>
-                <path
-                  className="stroke-path"
-                  stroke="rgb(0 0 0 / .4)"
-                  strokeWidth="65"
-                  fill="none"
-                  d="M250 35 A 1 1 0 1 1 250 465 A 1 1 0 1 1 250 35"
-                />
-                <g className="textcircle">
-                  <text textLength="940" className="text-4xl font-bold">
-                    <textPath
-                      xlinkHref="#textcircle"
-                      aria-label="Download CV"
-                      textLength="940"
-                    >
-                      Download CV | Download CV |&#160;
-                    </textPath>
-                  </text>
-                </g>
-              </svg>
+    <section className="section about-section" id="about">
+      <span className="anchor-alias" id="aboutme" />
+      <div className="container">
+        <SectionHeading
+          eyebrow="01 / ABOUT ME"
+          title="A technical foundation. A business perspective."
+        />
+        <div className="about-grid">
+          <div className="profile-card">
+            <img
+              {...responsiveImage(
+                "/my_photo.jpeg",
+                "(min-width: 768px) 280px, 70vw",
+              )}
+              loading="lazy"
+              decoding="async"
+              alt="Sathsara Ranasooriya"
+            />
+            <div>
+              <h3>Sathsara Ranasooriya</h3>
+              <p>AI/ML Engineer</p>
+              <span>Business Analyst internship experience</span>
             </div>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="white"
-              className="size-8 absolute"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"
-              />
-            </svg>
-          </a>
+            <a href={CV_URL} download className="button button-secondary">
+              <Icon name="download" />
+              Download CV
+            </a>
+          </div>
+          <div className="about-copy">
+            <p className="about-lead">
+              I connect the technical details with the bigger business picture.
+            </p>
+            <p>
+              I&apos;m an AI/ML Engineer building machine learning pipelines,
+              RAG applications, and agentic workflows. I combine Python, data
+              engineering, and full-stack development to create intelligent
+              search, AI assistants, and predictive analytics.
+            </p>
+            <p>
+              My academic background in Physical Science and my Business Analyst
+              internship inform how I approach problems: understand the context,
+              work carefully with the data, and make the outcome clear.
+            </p>
+            <div className="strength-grid">
+              {strengths.map((item) => (
+                <article className="strength-card" key={item.title}>
+                  <span className="icon-tile">
+                    <Icon name={item.icon} />
+                  </span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
-    </>
+    </section>
   );
 }

@@ -1,4 +1,4 @@
-# Sathsara Ranasooriya - AI/ML Engineer Portfolio
+# Sathsara Ranasooriya - Analyst Portfolio
 
 Live portfolio: https://sathsararns.github.io/portfolio/
 
@@ -9,8 +9,7 @@ engineering projects:
 - [Opsyntra](https://sathsararns.github.io/portfolio/projects/opsyntra/): customer churn prediction and streaming analytics.
 - [Voya AI](https://sathsararns.github.io/portfolio/projects/voya/): document-backed travel planning for Sri Lanka.
 
-Built with Next.js, React, TypeScript, Tailwind CSS and Framer Motion. Courier Prime
-fonts are served locally. GitHub Actions builds and publishes a static export to
+Built with Next.js, React, TypeScript and Tailwind CSS. Inter is served locally. GitHub Actions builds and publishes a static export to
 GitHub Pages.
 
 ## Local development
@@ -56,12 +55,26 @@ and rebuilt automatically in GitHub Actions. Keep the original photos and screen
 in `public/`; new or replaced images are processed on the next development/build run.
 
 The page selects image sizes with `srcset`, reserves image dimensions and lazy-loads
-offscreen images. Link preview images load on hover. Gallery viewers request the
-selected screenshot on demand. The multilingual greeting intro plays for about 2.35 seconds once per tab session; hash
-links, return visits and reduced-motion preferences skip it.
+offscreen images. The hero uses an actual Opsyntra dashboard capture; numerical
+results are labeled with their saved-model context. Gallery viewers request the
+selected screenshot on demand and support arrow keys, Escape and an optional slideshow.
 
 ## CV download
 
 The original CV PDF is served directly from `public/cv/Sathsara_Ranasooriya_CV.pdf`.
 The profile, contact and menu links download that file without converting or
 compressing it. Replace this PDF and deploy to update the CV.
+
+## Design and content
+
+The Royal Blue and White analyst design uses centralized tokens in
+`styles/globals.css`, a shared header/footer, and reusable components in
+`components/ui/`. It respects reduced motion and uses native controls and dialogs.
+
+- `data/analyst-portfolio.data.ts`: case-study summaries, clearly labeled next-step recommendations, and grouped existing skills.
+- `data/project-details.data.ts`: original detailed project evidence, available in each case study.
+- `data/projects.data.ts`: active projects, original screenshots, and repository links.
+- `public/fonts/inter/`: locally hosted Inter font and license.
+- `public/icons/tools/`: selected Devicon tool logos and license.
+
+Only existing qualifications, experience, skills, and saved project results are presented.

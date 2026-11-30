@@ -1,57 +1,118 @@
-"use client";
-import styles from "./style.module.scss";
-import { useEffect, useState } from "react";
-import { AnimatePresence } from "framer-motion";
-import Navbar from "./nav";
+import Link from "next/link";
 import { useRouter } from "next/router";
-
+import { useEffect, useRef, useState } from "react";
+import { CV_URL } from "@/data/utils";
+import { Icon } from "@/components/ui/icon";
+const links = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
+  { id: "contact", label: "Contact" },
+];
 export default function Header() {
-  const [isActive, setIsActive] = useState(false);
-  // const pathname = usePathname();
-  const [scrollHeight, setScrollHeight] = useState(0);
   const router = useRouter();
+  const home = router.pathname === "/";
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("home");
+  const header = useRef<HTMLElement>(null);
   useEffect(() => {
-    window.addEventListener("scroll", function () {
-      setScrollHeight(window.pageYOffset);
-    });
-
-    return () => {
-      window.removeEventListener("scroll", function () {
-        setScrollHeight(window.pageYOffset);
-      });
-    };
-  }, []);
-
-  useEffect(() => {
-    if (isActive) setIsActive(false);
+    setOpen(false);
   }, [router.asPath]);
-
+  useEffect(() => {
+    if (!home) return;
+    const update = () => {
+      if (
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 4
+      ) {
+        setActive("contact");
+        return;
+      }
+      const visible = links.filter(({ id }) => {
+        const node = document.getElementById(id);
+        return node && node.getBoundingClientRect().top <= 170;
+      });
+      setActive(visible[visible.length - 1]?.id ?? "home");
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [home]);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        header.current
+          ?.querySelector<HTMLButtonElement>(".menu-toggle")
+          ?.focus();
+      }
+    };
+    const outside = (event: PointerEvent) => {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", close);
+    document.addEventListener("pointerdown", outside);
+    return () => {
+      document.removeEventListener("keydown", close);
+      document.removeEventListener("pointerdown", outside);
+    };
+  }, [open]);
   return (
-    <>
-      <div
-        className={`${styles.main} transition-all duration-300 ease-in-out`}
-        style={{
-          opacity: scrollHeight > 800 ? "1" : "0",
-        }}
-      >
-        <div className={styles.header}>
+    <header className="site-header" ref={header}>
+      <div className="container nav-shell">
+        <Link href="/" className="brand" aria-label="Sathsara Ranasooriya home">
+          <span className="brand-mark">
+            SR
+            <span />
+          </span>
+          <span className="brand-name">
+            Sathsara Ranasooriya<small>ANALYST PORTFOLIO</small>
+          </span>
+        </Link>
+        <button
+          className="menu-toggle icon-button"
+          type="button"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
+          aria-controls="primary-navigation"
+          onClick={() => setOpen(!open)}
+        >
+          <Icon name={open ? "close" : "menu"} />
+        </button>
+        <nav
+          id="primary-navigation"
+          aria-label="Main navigation"
+          className={"primary-nav" + (open ? " is-open" : "")}
+        >
+          {links.map(({ id, label }) => (
+            <Link
+              key={id}
+              href={home ? "#" + id : "/#" + id}
+              className={
+                home && active === id ? "nav-link is-active" : "nav-link"
+              }
+              aria-current={home && active === id ? "location" : undefined}
+              onClick={() => {
+                setOpen(false);
+                setActive(id);
+              }}
+            >
+              {label}
+            </Link>
+          ))}
           <a
-            onClick={() => {
-              setIsActive(!isActive);
-            }}
-            className={styles.button}
+            href={CV_URL}
+            download
+            className="button button-primary nav-resume"
           >
-            <div
-              className={`${styles.burger} ${
-                isActive ? styles.burgerActive : ""
-              }`}
-            ></div>
+            <Icon name="download" />
+            Download Resume
           </a>
-        </div>
+        </nav>
       </div>
-      <AnimatePresence mode="wait">
-        {isActive && <Navbar onNavigate={() => setIsActive(false)} />}
-      </AnimatePresence>
-    </>
+    </header>
   );
 }

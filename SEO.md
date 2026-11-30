@@ -5,8 +5,7 @@ Sitemap URL: https://sathsararns.github.io/portfolio/sitemap.xml
 
 The homepage and active project pages have unique titles, descriptions, canonical
 URLs, Open Graph/Twitter previews and JSON-LD. The homepage content is present in
-the exported HTML before JavaScript runs. The introductory animation still runs
-after hydration. Disabled projects are excluded from the sitemap.
+the exported HTML before JavaScript runs. The redesigned homepage renders directly, without a blocking introductory animation.
 
 `data/site.config.json` is the source of the public URL and search descriptions.
 `npm run build` creates `out/` and then generates its sitemap from Next.js's actual

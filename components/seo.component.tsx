@@ -36,7 +36,7 @@ export default function Seo({ title, description, route = "/", image = "/social/
       <meta name="twitter:description" content={description} key="twitter:description" />
       <meta name="twitter:image" content={socialImage} key="twitter:image" />
       <meta name="twitter:image:alt" content={imageAlt} key="twitter:image:alt" />
-      <meta name="theme-color" content="#020617" key="theme-color" />
+      <meta name="theme-color" content="#2563EB" key="theme-color" />
       {structuredData && (
         <script key="structured-data" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       )}

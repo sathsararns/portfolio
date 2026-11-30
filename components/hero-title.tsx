@@ -1,105 +1,159 @@
-"use client";
-import React from "react";
-import { motion } from "framer-motion";
-import { cn } from "@/utils/cn";
-
-export function Lamp() {
+import Link from "next/link";
+import { EMAIL, GITHUB, LINKEDIN } from "@/data/constants.data";
+import { responsiveImage } from "@/utils/images";
+import { Icon } from "@/components/ui/icon";
+export function Hero() {
   return (
-    <LampContainer>
-      <motion.h1
-        initial={{ opacity: 0.5, y: 100 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{
-          delay: 0.3,
-          duration: 0.8,
-          ease: "easeInOut",
-        }}
-        className="mt-8 bg-gradient-to-br from-slate-300 to-slate-500 py-4 bg-clip-text text-center text-4xl font-medium tracking-tight text-transparent md:text-7xl"
-      >
-        Sathsara Ranasooriya <br /> AI/ML Engineer
-      </motion.h1>
-    </LampContainer>
+    <section className="hero" id="home" aria-labelledby="hero-heading">
+      <div className="container hero-grid">
+        <div className="hero-copy">
+          <p className="hero-label">
+            <span />
+            DATA. CONTEXT. CLARITY.
+          </p>
+          <p className="hero-introduction">
+            Hi, I&apos;m Sathsara Ranasooriya.
+          </p>
+          <h1 id="hero-heading">
+            Turning data into <span>business insights.</span>
+          </h1>
+          <p className="hero-role">
+            Data Analytics <span>/</span> Business Analysis <span>/</span> AI
+            &amp; ML
+          </p>
+          <p className="hero-description">
+            I bring analytical thinking, a business perspective, and hands-on
+            engineering to complex problems &mdash; turning information into
+            something useful.
+          </p>
+          <div className="button-row">
+            <a className="button button-primary" href="#projects">
+              View Projects
+              <Icon name="arrow" />
+            </a>
+            <a className="button button-secondary" href="#contact">
+              Contact Me
+              <Icon name="mail" />
+            </a>
+          </div>
+          <div className="hero-socials">
+            <span>Find me on</span>
+            <a href={LINKEDIN} target="_blank" rel="noreferrer">
+              <Icon name="linkedin" />
+              LinkedIn
+            </a>
+            <a href={GITHUB} target="_blank" rel="noreferrer">
+              <Icon name="github" />
+              GitHub
+            </a>
+            <a href={"mailto:" + EMAIL} aria-label="Email Sathsara">
+              <Icon name="mail" />
+            </a>
+          </div>
+        </div>
+        <div className="hero-visual">
+          <div className="report-panel">
+            <div className="report-toolbar">
+              <span className="report-app">
+                <Icon name="dashboard" />
+                ANALYTICS WORKSPACE
+              </span>
+              <span className="report-badge">PROJECT PREVIEW</span>
+            </div>
+            <div className="report-heading">
+              <div>
+                <p>FEATURED CASE STUDY</p>
+                <h2>Customer retention, in focus.</h2>
+              </div>
+              <span className="report-icon">
+                <Icon name="chart" />
+              </span>
+            </div>
+            <dl className="report-kpis">
+              <div>
+                <dt>Customer records</dt>
+                <dd>7,043</dd>
+              </div>
+              <div>
+                <dt>Model inputs</dt>
+                <dd>19</dd>
+              </div>
+              <div>
+                <dt>Test churn recall</dt>
+                <dd>
+                  79.68<span>%</span>
+                </dd>
+              </div>
+            </dl>
+            <Link
+              href="/projects/opsyntra/"
+              className="report-image-link"
+              aria-label="Explore the Opsyntra analytics case study"
+            >
+              <img
+                {...responsiveImage(
+                  "/assets/portfolio/opsyntra/opsyntra-1.png",
+                  "(min-width: 1100px) 560px, (min-width: 768px) 700px, 90vw",
+                )}
+                alt="Actual Opsyntra dashboard showing customer KPIs and tenure-based retention charts"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </Link>
+            <div className="report-bottom">
+              <div>
+                <p className="report-split-label">STRATIFIED DATA SPLIT</p>
+                <div
+                  className="split-bar"
+                  role="img"
+                  aria-label="4,225 training, 1,409 validation and 1,409 test customers"
+                >
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <div className="split-legend">
+                  <span>Training</span>
+                  <span>Validation</span>
+                  <span>Test</span>
+                </div>
+              </div>
+              <Link href="/projects/opsyntra/" className="report-case-link">
+                Explore Opsyntra
+                <Icon name="arrow" />
+              </Link>
+            </div>
+            <p className="report-note">
+              Saved Random Forest test result. Dashboard captures may use a
+              different model version.
+            </p>
+          </div>
+          <div className="visual-caption">
+            <span className="caption-line" />
+            REAL PROJECT. TRACEABLE EVIDENCE.
+          </div>
+        </div>
+      </div>
+      <div className="container hero-foundation">
+        <p>
+          From business context
+          <br />
+          <strong>to analytical execution.</strong>
+        </p>
+        <span>
+          <Icon name="search" />
+          Explore the problem
+        </span>
+        <span>
+          <Icon name="database" />
+          Understand the data
+        </span>
+        <span>
+          <Icon name="chart" />
+          Communicate the insight
+        </span>
+      </div>
+    </section>
   );
 }
-
-export const LampContainer = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
-  return (
-    <div
-      className={cn(
-        "relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-slate-950 w-full rounded-md z-0",
-        className
-      )}
-      id="home"
-    >
-      <div className="relative flex w-full flex-1 scale-y-125 items-center justify-center isolate z-0 ">
-        <motion.div
-          initial={{ opacity: 0.5, width: "15rem" }}
-          whileInView={{ opacity: 1, width: "30rem" }}
-          transition={{
-            delay: 0.3,
-            duration: 0.8,
-            ease: "easeInOut",
-          }}
-          style={{
-            backgroundImage: `conic-gradient(var(--conic-position), var(--tw-gradient-stops))`,
-          }}
-          className="absolute inset-auto right-1/2 h-56 overflow-visible w-[30rem] bg-gradient-conic from-cyan-500 via-transparent to-transparent text-white [--conic-position:from_70deg_at_center_top]"
-        >
-          <div className="absolute  w-[100%] left-0 bg-slate-950 h-40 bottom-0 z-20 [mask-image:linear-gradient(to_top,white,transparent)]" />
-          <div className="absolute  w-40 h-[100%] left-0 bg-slate-950  bottom-0 z-20 [mask-image:linear-gradient(to_right,white,transparent)]" />
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0.5, width: "15rem" }}
-          whileInView={{ opacity: 1, width: "30rem" }}
-          transition={{
-            delay: 0.3,
-            duration: 0.8,
-            ease: "easeInOut",
-          }}
-          style={{
-            backgroundImage: `conic-gradient(var(--conic-position), var(--tw-gradient-stops))`,
-          }}
-          className="absolute inset-auto left-1/2 h-56 w-[30rem] bg-gradient-conic from-transparent via-transparent to-cyan-500 text-white [--conic-position:from_290deg_at_center_top]"
-        >
-          <div className="absolute  w-40 h-[100%] right-0 bg-slate-950  bottom-0 z-20 [mask-image:linear-gradient(to_left,white,transparent)]" />
-          <div className="absolute  w-[100%] right-0 bg-slate-950 h-40 bottom-0 z-20 [mask-image:linear-gradient(to_top,white,transparent)]" />
-        </motion.div>
-        <div className="absolute top-1/2 h-48 w-full translate-y-12 scale-x-150 bg-slate-950 blur-2xl"></div>
-        <div className="absolute top-1/2 z-50 h-48 w-full bg-transparent opacity-10 backdrop-blur-md"></div>
-        <div className="absolute inset-auto z-50 h-36 w-[28rem] -translate-y-1/2 rounded-full bg-cyan-500 opacity-50 blur-3xl"></div>
-        <motion.div
-          initial={{ width: "8rem" }}
-          whileInView={{ width: "16rem" }}
-          transition={{
-            delay: 0.3,
-            duration: 0.8,
-            ease: "easeInOut",
-          }}
-          className="absolute inset-auto z-30 h-36 w-64 -translate-y-[6rem] rounded-full bg-cyan-400 blur-2xl"
-        ></motion.div>
-        <motion.div
-          initial={{ width: "15rem" }}
-          whileInView={{ width: "30rem" }}
-          transition={{
-            delay: 0.3,
-            duration: 0.8,
-            ease: "easeInOut",
-          }}
-          className="absolute inset-auto z-50 h-0.5 w-[30rem] -translate-y-[7rem] bg-cyan-400 "
-        ></motion.div>
-
-        <div className="absolute inset-auto z-40 h-44 w-full -translate-y-[12.5rem] bg-slate-950 "></div>
-      </div>
-
-      <div className="relative z-50 flex -translate-y-80 flex-col items-center px-5">
-        {children}
-      </div>
-    </div>
-  );
-};
