@@ -2,6 +2,7 @@ import { CV_URL } from "@/data/utils";
 import { strengths } from "@/data/analyst-portfolio.data";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Icon } from "@/components/ui/icon";
+
 export default function About() {
   return (
     <section className="section about-section" id="about">
@@ -9,50 +10,97 @@ export default function About() {
       <div className="container">
         <SectionHeading
           eyebrow="01 / ABOUT ME"
-          title="A technical foundation. A business perspective."
+          title="Connecting data with business decisions."
         />
-        <div className="about-grid">
-          <div className="profile-card">
-            <div>
-              <h3>Sathsara Ranasooriya</h3>
-              <p>Data Analytics &amp; Business Analysis</p>
-              <span>AI/ML engineering background</span>
-              <span>Business Analyst internship experience</span>
-            </div>
-            <a href={CV_URL} download className="button button-secondary">
-              <Icon name="download" />
-              Download CV
-            </a>
-          </div>
-          <div className="about-copy">
-            <p className="about-lead">
-              I connect the technical details with the bigger business picture.
+        <div className="about-overview">
+          <div className="about-summary">
+            <p className="about-focus">
+              Data Analytics &amp; Business Analysis
             </p>
             <p>
-              My academic background in Physical Science and my Business Analyst
-              internship inform how I approach problems: understand the context,
-              work carefully with the data, and make the outcome clear.
+              My professional focus is understanding business questions,
+              examining data, and communicating evidence that supports informed
+              decisions. I approach each project with attention to the context,
+              the quality of the inputs, and the limitations of the results.
             </p>
             <p>
-              My supporting AI/ML engineering work includes machine learning
-              pipelines, RAG applications, and agentic workflows. I combine
-              Python, data engineering, and full-stack development to create
-              intelligent search, AI assistants, and predictive analytics.
+              My background in Physical Science and experience as a Business
+              Analyst Intern bring together quantitative reasoning and a
+              practical business perspective.
             </p>
-            <div className="strength-grid">
-              {strengths.map((item) => (
-                <article className="strength-card" key={item.title}>
-                  <span className="icon-tile">
-                    <Icon name={item.icon} />
-                  </span>
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                  </div>
-                </article>
-              ))}
+            <p>
+              AI/ML engineering supports this work through predictive analytics,
+              machine learning pipelines, RAG applications, and agentic
+              workflows. I combine Python, data engineering, and full-stack
+              development to build usable analytical applications.
+            </p>
+            <div className="about-actions">
+              <a href={CV_URL} download className="button button-primary">
+                <Icon name="download" />
+                Download CV
+              </a>
+              <a href="#projects" className="text-link">
+                Explore my projects
+                <Icon name="arrow" />
+              </a>
             </div>
           </div>
+          <aside
+            className="about-background"
+            aria-label="Professional background"
+          >
+            <h3>Background &amp; perspective</h3>
+            <div className="about-facts">
+              <div>
+                <span className="icon-tile">
+                  <Icon name="graduation" />
+                </span>
+                <dl>
+                  <dt>Academic foundation</dt>
+                  <dd>
+                    BSc in Physical Science<span>University of Ruhuna</span>
+                  </dd>
+                </dl>
+              </div>
+              <div>
+                <span className="icon-tile">
+                  <Icon name="briefcase" />
+                </span>
+                <dl>
+                  <dt>Business experience</dt>
+                  <dd>
+                    Business Analyst Intern
+                    <span>H M R D Cooperate (Pvt) Ltd</span>
+                  </dd>
+                </dl>
+              </div>
+              <div>
+                <span className="icon-tile">
+                  <Icon name="workflow" />
+                </span>
+                <dl>
+                  <dt>Supporting expertise</dt>
+                  <dd>
+                    AI/ML engineering
+                    <span>
+                      Predictive analytics, RAG &amp; agentic workflows
+                    </span>
+                  </dd>
+                </dl>
+              </div>
+            </div>
+          </aside>
+        </div>
+        <div className="about-capabilities" aria-label="Professional strengths">
+          {strengths.map((item) => (
+            <article className="about-capability" key={item.title}>
+              <span className="icon-tile">
+                <Icon name={item.icon} />
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

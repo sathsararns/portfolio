@@ -507,81 +507,6 @@ svg {
 }
 
 /* About and capabilities */
-.about-grid {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 64px;
-  align-items: start;
-}
-.profile-card {
-  background: var(--background);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-  text-align: center;
-}
-.profile-card h3 {
-  font-size: 17px;
-}
-.profile-card p {
-  color: var(--blue);
-  font-size: 13px;
-  font-weight: 500;
-  margin-top: 5px;
-}
-.profile-card span {
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 8px;
-}
-.profile-card .button {
-  width: 100%;
-  margin-top: 24px;
-  font-size: 13px;
-}
-.about-lead {
-  color: var(--navy);
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.02em;
-}
-.about-copy > p:not(.about-lead) {
-  color: var(--muted);
-  margin-top: 16px;
-  font-size: 16px;
-}
-.strength-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-top: 32px;
-}
-.strength-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-.strength-card .icon-tile {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-}
-.strength-card svg {
-  width: 18px;
-  height: 18px;
-}
-.strength-card h3 {
-  font-size: 16px;
-  letter-spacing: -0.01em;
-}
-.strength-card p {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.75;
-  margin-top: 8px;
-}
 
 /* Case-study cards */
 .projects-section {
@@ -1677,6 +1602,193 @@ svg {
   font-size: 10px;
 }
 
+/* Professional summary, background, and evidence-backed capabilities. */
+
+.about-overview {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.about-focus {
+  color: var(--navy);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.about-summary > p:not(.about-focus) {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.about-summary > p + p {
+  margin-top: 16px;
+}
+
+.about-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.about-background {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+
+.about-background > h3 {
+  font-size: 20px;
+  margin-bottom: 24px;
+}
+
+.about-facts {
+  display: grid;
+  gap: 24px;
+}
+
+.about-facts > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.about-facts > div + div {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+.about-facts .icon-tile {
+  background: var(--surface);
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+}
+
+.about-facts dt {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.about-facts dd {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+.about-facts dd > span {
+  display: block;
+  margin-top: 5px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.about-capabilities {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.about-capability {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  background: var(--surface);
+}
+
+.about-capability h3 {
+  font-size: 17px;
+  line-height: 1.4;
+  margin-top: 20px;
+  letter-spacing: -0.02em;
+}
+
+.about-capability > p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 12px;
+}
+
+@media (max-width: 1100px) {
+  .about-overview {
+    gap: 40px;
+  }
+  .about-background {
+    padding: 24px;
+  }
+  .about-capabilities {
+    gap: 16px;
+  }
+  .about-capability {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .about-overview {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .about-capabilities {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .about-overview {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-focus {
+    font-size: 20px;
+  }
+  .about-summary > p:not(.about-focus) {
+    font-size: 15px;
+  }
+  .about-background {
+    padding: 24px;
+  }
+  .about-background > h3 {
+    font-size: 19px;
+  }
+  .about-facts > div {
+    gap: 12px;
+  }
+  .about-capabilities {
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+    gap: 16px;
+  }
+  .about-capability {
+    padding: 24px;
+  }
+  .about-actions {
+    gap: 20px;
+  }
+  .about-actions .text-link {
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 1100px) {
   .primary-nav {
     gap: 18px;
@@ -1701,10 +1813,6 @@ svg {
   }
   .hero-role {
     font-size: 12px;
-  }
-  .about-grid {
-    gap: 40px;
-    grid-template-columns: 260px 1fr;
   }
   .skills-grid {
     grid-template-columns: 1fr 1fr;
@@ -1797,17 +1905,6 @@ svg {
   }
   .hero-foundation > p strong {
     margin-left: 4px;
-  }
-  .about-grid {
-    grid-template-columns: 220px 1fr;
-    gap: 32px;
-  }
-  .profile-card {
-    padding: 20px;
-  }
-  .strength-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
   }
   .project-featured {
     display: block;
@@ -1971,42 +2068,6 @@ svg {
   }
   .hero-foundation svg {
     width: 16px;
-  }
-  .about-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-  }
-  .profile-card {
-    display: block;
-    text-align: left;
-    padding: 20px;
-    width: 100%;
-  }
-  .profile-card h3 {
-    font-size: 16px;
-  }
-  .profile-card p {
-    font-size: 12px;
-  }
-  .profile-card span {
-    font-size: 10px;
-  }
-  .profile-card .button {
-    margin-top: 24px;
-  }
-  .about-lead {
-    font-size: 19px;
-  }
-  .about-copy > p:not(.about-lead) {
-    font-size: 14px;
-  }
-  .strength-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .strength-card p {
-    font-size: 13px;
   }
   .project-grid {
     grid-template-columns: 1fr;
@@ -2306,7 +2367,6 @@ svg {
 .hero-description,
 .hero-socials,
 .hero-foundation p,
-.profile-card span,
 .projects-section .section-description,
 .education-section .section-description,
 .section-aside,
