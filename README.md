@@ -2,8 +2,9 @@
 
 Live portfolio: https://sathsararns.github.io/portfolio/
 
-A Next.js portfolio featuring AI assistants, machine learning pipelines and data
-engineering projects:
+A Next.js portfolio featuring financial reporting, customer analytics and supporting application projects:
+
+- [Budget vs Actual Performance Analysis](https://sathsararns.github.io/portfolio/projects/budget-vs-actual/): Power BI budget monitoring, variance analysis and YTD financial reporting.
 
 - [WedaHub](https://sathsararns.github.io/portfolio/projects/wedahub/): service booking with an AI assistant.
 - [Opsyntra](https://sathsararns.github.io/portfolio/projects/opsyntra/): customer churn prediction and streaming analytics.
@@ -81,11 +82,10 @@ Only existing qualifications, experience, skills, and saved project results are 
 
 ## Analyst portfolio content
 
-Opsyntra is the featured analytics case study. WedaHub and Voya AI are presented as
+Budget vs Actual leads the financial BI work, with Opsyntra as the second featured analytics case study. WedaHub and Voya AI are presented as
 supporting application projects, with the team context and contribution stated.
 Business Analyst responsibilities, part-time status and the two Coursera training
-entries come from the supplied CV. No Power BI, Tableau or Excel expertise is
-claimed. The existing PDF remains unchanged until a revised CV is supplied.
+entries come from the supplied CV. Power BI, Power Query, DAX and financial variance analysis are supported by the supplied Budget vs Actual project. Excel is identified as its data source, without claiming advanced Excel expertise. The existing PDF remains unchanged until a revised CV is supplied.
 
 Core analysis and business analysis skills are visible first. The complete existing
 engineering toolkit remains available in an expandable section. Original detailed

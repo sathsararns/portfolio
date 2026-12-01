@@ -45,6 +45,8 @@ const person = {
     "SQL",
     "Python",
     "Predictive analytics",
+    "Power BI",
+    "Financial analysis",
   ],
   url: site.url,
   image: publicUrl(responsiveImage("/my_photo.jpeg").src),

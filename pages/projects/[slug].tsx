@@ -5,6 +5,12 @@ import { projectMetadata, projectStructuredData } from "@/utils/seo";
 import { Project, projects } from "@/data/projects.data";
 import { caseStudies } from "@/data/analyst-portfolio.data";
 import { ImageGallery } from "@/components/ui/image-gallery";
+import {
+  BudgetModel,
+  BudgetDax,
+  BudgetPages,
+  BudgetResults,
+} from "@/components/ui/budget-evidence";
 import { Icon } from "@/components/ui/icon";
 
 export const getStaticPaths: GetStaticPaths = async () => ({
@@ -21,7 +27,8 @@ export default function ProjectPage({ project }: { project: Project }) {
   const study = caseStudies[project.slug];
   const details = project.details;
   const metadata = projectMetadata(project);
-  const analytical = project.slug === "opsyntra";
+  const analytical = study.kind === "analytics";
+  const financial = project.slug === "budget-vs-actual";
   const sections = [
     {
       id: "problem",
@@ -40,7 +47,10 @@ export default function ProjectPage({ project }: { project: Project }) {
         ? "Results & interpretation"
         : "Behaviour & limitations",
     },
-    { id: "recommendations", label: "Next steps" },
+    {
+      id: "recommendations",
+      label: financial ? "Business recommendations" : "Next steps",
+    },
   ];
   const next =
     projects[
@@ -128,7 +138,11 @@ export default function ProjectPage({ project }: { project: Project }) {
               <Icon name="check" />
               <div>
                 <h3>
-                  {analytical ? "Evaluation summary" : "Implemented scope"}
+                  {financial
+                    ? "Financial result"
+                    : analytical
+                      ? "Evaluation summary"
+                      : "Implemented scope"}
                 </h3>
                 <p>{study.outcome}</p>
               </div>
@@ -158,6 +172,7 @@ export default function ProjectPage({ project }: { project: Project }) {
                 </div>
               ))}
             </dl>
+            {financial && <BudgetModel />}
           </section>
           <section className="case-section" id="tools">
             <h2>Tools &amp; Technologies</h2>
@@ -193,6 +208,7 @@ export default function ProjectPage({ project }: { project: Project }) {
                 </li>
               ))}
             </ol>
+            {financial && <BudgetDax />}
             {details.aiWorkflow && (
               <details className="disclosure">
                 <summary>
@@ -276,10 +292,14 @@ export default function ProjectPage({ project }: { project: Project }) {
           </section>
           <section className="case-section" id="dashboard">
             <h2>{analytical ? "Dashboard & screenshots" : "Screenshots"}</h2>
-            <p>
-              Explore the implemented application. Select any screenshot for a
-              closer look.
-            </p>
+            {financial ? (
+              <BudgetPages />
+            ) : (
+              <p>
+                Explore the implemented application. Select any screenshot for a
+                closer look.
+              </p>
+            )}
             <ImageGallery
               key={project.slug}
               images={project.images}
@@ -304,6 +324,7 @@ export default function ProjectPage({ project }: { project: Project }) {
                 </article>
               ))}
             </div>
+            {financial && <BudgetResults />}
             {details.modelEvaluation && (
               <div className="evaluation-panel">
                 <h3>Saved model evaluation</h3>
@@ -325,10 +346,11 @@ export default function ProjectPage({ project }: { project: Project }) {
             )}
           </section>
           <section className="case-section" id="recommendations">
-            <h2>Next steps</h2>
+            <h2>{financial ? "Business recommendations" : "Next steps"}</h2>
             <p className="recommendation-context">
-              Suggested next steps based on the documented scope and limitations
-              of this project.
+              {financial
+                ? "Proposed management actions based on the findings. These have not been implemented or measured as achieved savings."
+                : "Suggested next steps based on the documented scope and limitations of this project."}
             </p>
             <ol className="recommendation-list">
               {study.recommendations.map((item) => (

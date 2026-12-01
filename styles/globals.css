@@ -1767,7 +1767,7 @@ svg {
     border-radius: 8px;
   }
 }
-/* Analytical work: one featured study and two supporting applications. */
+/* Featured analytics studies and supporting applications. */
 .featured-case {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1986,7 +1986,7 @@ svg {
 /* Skills are ordered by relevance to the target roles. */
 .analyst-skill-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 40px;
 }
 .analyst-skill {
@@ -2450,4 +2450,197 @@ svg {
     font-size: 8px;
     letter-spacing: 0.04em;
   }
+}
+
+/* Financial BI case studies use the shared analyst design system. */
+.featured-studies {
+  display: grid;
+  gap: 32px;
+}
+.budget-model {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  padding: 24px;
+  margin-top: 32px;
+}
+.budget-model > p {
+  color: var(--text);
+  line-height: 1.8;
+  margin-top: 12px;
+}
+.model-dimensions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.model-dimensions span {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.model-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.model-facts > div {
+  display: grid;
+  gap: 8px;
+}
+.model-facts strong {
+  color: var(--navy);
+}
+.model-facts span {
+  font-size: 13px;
+  color: var(--text);
+}
+.dax-measures {
+  display: grid;
+  gap: 24px;
+  padding: 24px;
+}
+.dax-measures h3 {
+  font-size: 16px;
+}
+.dax-measures pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--background);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 8px;
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--navy);
+}
+.dax-measures p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.report-page-list {
+  display: grid;
+  gap: 24px;
+  margin: 24px 0;
+}
+.report-page-list > div {
+  border-left: 2px solid var(--border);
+  padding-left: 20px;
+}
+.report-page-list span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue);
+}
+.report-page-list h3 {
+  margin-top: 8px;
+  font-size: 19px;
+}
+.report-page-list p {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.report-note {
+  line-height: 1.8;
+  color: var(--muted);
+}
+.budget-results {
+  margin-top: 40px;
+}
+.budget-results > p {
+  margin: 12px 0 20px;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.financial-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.financial-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.financial-table caption {
+  text-align: left;
+  padding: 16px;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--section);
+}
+.financial-table th,
+.financial-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+.financial-table th:first-child {
+  text-align: left;
+}
+.financial-table thead th {
+  background: var(--background);
+  color: var(--navy);
+  font-weight: 600;
+}
+.financial-table tbody th {
+  font-weight: 500;
+}
+.financial-table .financial-total {
+  background: var(--section);
+  color: var(--navy);
+  font-weight: 600;
+}
+.financial-table .financial-total th {
+  font-weight: 600;
+}
+.financial-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.case-content,
+.case-section,
+.featured-case > * {
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .analyst-skill:last-child {
+    grid-column: auto;
+  }
+  .analyst-skill:last-child > ul {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .analyst-skill-grid {
+    grid-template-columns: 1fr;
+  }
+  .budget-model {
+    padding: 20px;
+  }
+  .model-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+.case-next > .button {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+.case-next > .button svg {
+  flex-shrink: 0;
 }

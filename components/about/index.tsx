@@ -36,8 +36,9 @@ export default function About() {
             clarify expected behaviour.
           </p>
           <p>
-            My project work extends that experience into customer churn
-            analysis, reporting dashboards and service-booking workflows.
+            My project work covers financial reporting in Power BI, budget
+            variance analysis, customer churn analysis and service-booking
+            workflows.
             Machine learning and AI application development provide additional
             technical depth.
           </p>

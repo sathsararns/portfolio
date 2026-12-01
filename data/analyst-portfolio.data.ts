@@ -1,3 +1,4 @@
+import { budgetStudy } from "./budget-analysis.data";
 import type { IconName } from "@/components/ui/icon";
 
 export const skillGroups: {
@@ -112,7 +113,10 @@ export const supportingTools = skillGroups
   .flatMap((group) => group.tools)
   .filter((tool) => ![...coreAnalysisTools, ...predictiveTools].includes(tool));
 
+export const businessIntelligenceTools = ["Power BI", "Power Query", "DAX", "Data modeling", "Time intelligence", "Financial variance analysis"];
+
 export type CaseStudy = {
+  kind?: "analytics" | "application";
   category: string;
   context: string;
   contribution: string;
@@ -131,7 +135,9 @@ export type CaseStudy = {
 };
 
 export const caseStudies: Record<string, CaseStudy> = {
+  "budget-vs-actual": budgetStudy,
   opsyntra: {
+    kind: "analytics",
     category: "Customer analytics",
     context: "Local analytics demonstration",
     contribution:

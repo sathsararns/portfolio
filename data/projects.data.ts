@@ -22,6 +22,14 @@ const images = (folder: string, prefix: string, count: number) =>
   });
 
 const projectEntries: Project[] = [
+  {
+    slug: "budget-vs-actual",
+    title: "Budget vs Actual Performance Analysis",
+    description: "An independent Power BI project analysing 2025 financial performance across five departments and eight expense categories. Three report pages compare planned and actual expenditure, investigate budget variances and track monthly, quarterly and year-to-date spending.",
+    details: projectDetails["budget-vs-actual"],
+    images: ["Executive Overview.png", "Budget Variance Analysis.png", "Financial Trend & YTD Analysis.png"].map((filename) => ({ id: filename, src: "/assets/portfolio/Budget vs Actual Performance Analysis/" + filename })),
+    banner: "/assets/portfolio/Budget vs Actual Performance Analysis/Executive Overview.png",
+  },
   // SWE temporarily disabled; uncomment this entry to restore the project.
 //   {
 //     slug: "star-wars-explorer",
@@ -103,8 +111,6 @@ export const projects: Project[] = projectEntries.map((project) => ({
   images: project.images.map((image) => ({ ...image, src: assetPath(image.src) })),
   details: {
     ...project.details,
-    architecture: project.details.architecture
-      ? { ...project.details.architecture, diagram: assetPath(project.details.architecture.diagram) }
-      : undefined,
+    ...(project.details.architecture ? { architecture: { ...project.details.architecture, diagram: assetPath(project.details.architecture.diagram) } } : {}),
   },
 }));

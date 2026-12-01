@@ -11,7 +11,7 @@ const raster = /\.(png|jpe?g|webp)$/i;
 
 async function main() {
   const sources = ["/my_photo.jpeg", "/email-icon.jpg", "/assets/portfolio.png"];
-  for (const folder of ["wedahub", "opsyntra", "voya"]) {
+  for (const folder of ["wedahub", "opsyntra", "voya", "Budget vs Actual Performance Analysis"]) {
     const relative = "/assets/portfolio/" + folder;
     const entries = await fs.readdir(path.join(publicDirectory, relative));
     sources.push(...entries.filter((name) => raster.test(name)).map((name) => relative + "/" + name));
@@ -29,7 +29,7 @@ async function main() {
     const widths = portrait ? [320, 640, 960] : logo ? [320, 640, 1280] : [480, 960, 1600, 2560];
     const quality = portrait ? 82 : 90;
     const hash = crypto.createHash("sha256").update(input).update(JSON.stringify({ widths, quality, logo, version: 1 })).digest("hex").slice(0, 12);
-    const basename = path.basename(source, path.extname(source));
+    const basename = path.basename(source, path.extname(source)).replace(/[^a-z0-9_-]+/gi, "-");
     const variants = [];
     for (const width of [...new Set(widths.map((value) => Math.min(value, metadata.width)))].sort((a, b) => a - b)) {
       const filename = basename + "-" + hash + "-" + width + ".webp";

@@ -1,3 +1,5 @@
+import { budgetDetails } from "./budget-analysis.data";
+
 export type ProjectDetails = {
   introduction: string;
   overview: string[];
@@ -23,6 +25,7 @@ export type ProjectDetails = {
 };
 
 export const projectDetails = {
+  "budget-vs-actual": budgetDetails,
   // SWE project details retained for later use.
 //   "star-wars-explorer": {
 //     introduction:

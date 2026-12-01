@@ -3,7 +3,7 @@
   "role": "Data Analytics & Business Analysis",
   "url": "https://sathsararns.github.io/portfolio/",
   "title": "Sathsara Ranasooriya | Data Analytics & Business Analysis",
-  "description": "Data analytics and business analysis portfolio of Sathsara Ranasooriya. Business Analyst internship experience, Python and SQL projects, and customer churn analysis.",
+  "description": "Data analytics and business analysis portfolio of Sathsara Ranasooriya. Power BI financial reporting, budget variance analysis, Python, SQL and customer analytics.",
   "projects": {
     "wedahub": {
       "title": "WedaHub | AI Service Booking | Sathsara Ranasooriya",
@@ -25,6 +25,13 @@
       "headline": "Voya AI",
       "subtitle": "Conversational travel planning for Sri Lanka",
       "technologies": "React | FastAPI | Document RAG | Pinecone | PostgreSQL"
+    },
+    "budget-vs-actual": {
+      "title": "Budget vs Actual | Power BI Financial Analysis | Sathsara Ranasooriya",
+      "description": "A Power BI portfolio case study comparing 2025 budgets and actual expenses across five departments, with DAX variance measures, YTD trends and proposed cost-control actions.",
+      "headline": "Budget vs Actual",
+      "subtitle": "Financial performance analysis",
+      "technologies": "Power BI | Power Query | DAX | Financial Analysis"
     }
   }
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  businessIntelligenceTools,
   coreAnalysisTools,
   predictiveTools,
   supportingTools,
@@ -9,6 +10,14 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Icon } from "@/components/ui/icon";
 export default function Skills() {
   const groups = [
+    {
+      title: "Business intelligence & financial analysis",
+      description:
+        "Interactive reporting, budget monitoring and financial performance interpretation.",
+      items: businessIntelligenceTools,
+      evidence: "Applied in the Power BI case study",
+      href: "/projects/budget-vs-actual/",
+    },
     {
       title: "Data analysis & reporting",
       description:

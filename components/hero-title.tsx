@@ -12,10 +12,10 @@ export function Hero() {
           </h1>
           <p className="hero-lead">Data Analytics &amp; Business Analysis</p>
           <p className="hero-description">
-            I work with Python, SQL and business requirements to build
-            analytical applications. My background combines Physical Science, a
-            Business Analyst internship and project work in customer analytics,
-            with supporting experience in machine learning and AI.
+            I use Power BI, Python and SQL to analyse financial performance
+            and customer data. My background combines Physical Science and a
+            Business Analyst internship, with project work in reporting,
+            requirements analysis and supporting machine learning applications.
           </p>
           <div className="button-row">
             <a className="button button-primary" href="#projects">
