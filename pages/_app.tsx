@@ -5,6 +5,7 @@ import type { AppProps } from "next/app";
 import Head from "next/head";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import { MotionEffects } from "@/components/ui/motion-effects";
 export default function App({ Component, pageProps }: AppProps) {
   return (
     <div className={inter.variable} id="top">
@@ -32,6 +33,7 @@ export default function App({ Component, pageProps }: AppProps) {
       <Header />
       <Component {...pageProps} />
       <Footer />
+      <MotionEffects />
     </div>
   );
 }
