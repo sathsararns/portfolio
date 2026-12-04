@@ -64,14 +64,7 @@ export default function Header() {
     <header className="site-header" ref={header}>
       <div className="container nav-shell">
         <Link href="/" className="brand" aria-label="Sathsara Ranasooriya home">
-          <span className="brand-mark">
-            SR
-            <span />
-          </span>
-          <span className="brand-name">
-            Sathsara Ranasooriya
-            <small>DATA ANALYTICS &amp; BUSINESS ANALYSIS</small>
-          </span>
+          <span className="brand-name">Sathsara Ranasooriya</span>
         </Link>
         <button
           className="menu-toggle icon-button"
@@ -114,6 +107,7 @@ export default function Header() {
           </a>
         </nav>
       </div>
+      <div className="page-scroll-progress" aria-hidden="true" />
     </header>
   );
 }

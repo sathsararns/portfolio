@@ -94,3 +94,5 @@ project evidence, screenshots and diagrams remain available on project pages.
 ## Motion
 
 `components/ui/motion-effects.tsx` adds one-time scroll reveals with the native Web Animations API and IntersectionObserver. Entrances animate opacity and transforms without hiding server-rendered content, changing layout, or delaying the primary heading and photograph. Reduced-motion settings disable reveals and cancel active animations immediately. Keyboard focus cancels any animation on the focused content. CSS hover feedback is limited to fine pointers. No animation dependency is added.
+
+Motion includes directional section entrances, staggered project details and tool lists, one-time timeline/award reveals, screenshot zoom, disclosure/lightbox entrances, mobile navigation staggering and a scroll-progress indicator. The header identity displays the name only.
